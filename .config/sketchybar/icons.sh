@@ -4,6 +4,7 @@ get_icon() {
   app="$1"
 
   case "$app" in
+    *Rex*)                              echo ":rex:";;
     *Obsidian*)                         echo ":obsidian:";;
     *RustDesk*)                         echo ":rustdesk:";;
     *FreeCAD*)                          echo ":freecad:";;
