@@ -1,12 +1,10 @@
 #!/bin/bash
-# Setup module — orchestrator of common/* modules (exact order preserved).
-# Sources core.sh, logs.sh, config-gen.sh then exposes common_setup().
+# Setup module: sources common/* modules in fixed order.
 
 source /usr/local/bin/entrypoints/common/core.sh
 source /usr/local/bin/entrypoints/common/logs.sh
 source /usr/local/bin/entrypoints/common/config-gen.sh
 
-# Common setup for all modes
 common_setup() {
     fix_permissions
     setup_directories

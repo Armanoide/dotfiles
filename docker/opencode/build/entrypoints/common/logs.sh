@@ -1,5 +1,5 @@
 #!/bin/bash
-# Logs module — log rotation. The only file to touch for rotation changes.
+# Logs module: log rotation.
 
 rotate_logs() {
     echo "Rotating logs..."
