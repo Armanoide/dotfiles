@@ -29,3 +29,5 @@ backups/
 
 # Workspace + embedded repos (each has its own git — never version here)
 app/
+vault-read.creds
+vault-client/
