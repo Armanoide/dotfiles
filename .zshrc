@@ -285,6 +285,7 @@ if [[ -f /.dockerenv ]]; then export PATH="$HOME/.opencode/bin:$PATH"; fi
 alias sb='tmux-agent-sidebar toggle "#{window_id}" "#{pane_current_path}"'  # sidebar: same effect as prefix+e
 alias picoclaw="docker exec -ti picoclaw_gateway picoclaw"
 alias opencode="docker exec -ti opencode tmux new-session -A -s main"   # mac_mini: container + tmux (sidebar active)
+alias bao="docker exec -ti openbao bao"
 
 # ############################################################
 # # 🔑 bitwarden SSH Agent
