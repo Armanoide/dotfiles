@@ -1,15 +1,22 @@
 services:
   openbao:
     image: openbao/openbao:2.7
+    user: "0"
     container_name: openbao
     restart: unless-stopped
     # image CMD is `server -dev`; prod config requires this override (else dev listener conflicts on 8200)
     command: ["server", "-config=/openbao/config/openbao.hcl"]
     ports:
       - "3020:8200"
+      - "3021:8250"
     volumes:
       - ./data:/openbao/data
       - ./config/openbao.hcl:/openbao/config/openbao.hcl:ro
+      - ./ca/client-ca.pem:/openbao/certs/client-ca.pem:ro
+      - ./ca/vault-listener.crt:/openbao/certs/vault-listener.crt:ro
+      - ./ca/vault-listener.key:/openbao/certs/vault-listener.key:ro
+
     environment:
       - BAO_ADDR=http://127.0.0.1:8200
-      - BAO_API_ADDR=https://vault.ia.armanoide.net # public redirects (mirrors hcl api_addr)
+      - BAO_API_ADDR=https://vault.ia.armanoide.net
+      - BAO_SKIP_DROP_ROOT=1
