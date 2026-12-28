@@ -1,0 +1,116 @@
+x-db-env: &db_env
+  POSTGRES_USER: ${POSTGRES_USER:-sure_user}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sure_password}
+  POSTGRES_DB: ${POSTGRES_DB:-sure_production}
+
+x-rails-env: &rails_env
+  <<: *db_env
+  SECRET_KEY_BASE: "${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in your .env file. New install: openssl rand -hex 64. Existing install: keep the key it already runs with, do not generate a new one; see https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md#upgrading-an-install-that-is-already-running-keep-your-secret_key_base}"
+  ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY:-}
+  ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: ${ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY:-}
+  ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: ${ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT:-}
+  SELF_HOSTED: "true"
+  RAILS_FORCE_SSL: "false"
+  RAILS_ASSUME_SSL: "${RAILS_ASSUME_SSL:-false}"
+  DB_HOST: db
+  DB_PORT: 5432
+  REDIS_URL: redis://redis:6379/1
+  SIDEKIQ_CRON_GRACE_PERIOD_SECONDS: ${SIDEKIQ_CRON_GRACE_PERIOD_SECONDS:-}
+  LEGAL_PRIVACY_URL: ${LEGAL_PRIVACY_URL:-}
+  LEGAL_TERMS_URL: ${LEGAL_TERMS_URL:-}
+  OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+  OPENAI_URI_BASE: ${OPENAI_URI_BASE:-}
+  LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-}
+  OPENAI_REQUEST_TIMEOUT: ${OPENAI_REQUEST_TIMEOUT:-60}
+  AI_HEALTH_PROBE_TIMEOUT: ${AI_HEALTH_PROBE_TIMEOUT:-}
+  AI_HEALTH_PROBE_CACHE_TTL: ${AI_HEALTH_PROBE_CACHE_TTL:-}
+  AI_RESPONSE_TIMEOUT: ${AI_RESPONSE_TIMEOUT:-90}
+  ASSISTANT_MAX_TOOL_CALL_ITERATIONS: ${ASSISTANT_MAX_TOOL_CALL_ITERATIONS:-}
+  APP_DOMAIN: ${APP_DOMAIN:-}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+
+services:
+  web:
+    image: ghcr.io/we-promise/sure:${SURE_IMAGE_TAG:-stable}
+    container_name: sure_web
+    volumes:
+      - sure_app_storage:/rails/storage
+    ports:
+      - "3032:3000"
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      <<: *rails_env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - proxy_net
+      - sure_net
+
+  worker:
+    image: ghcr.io/we-promise/sure:${SURE_IMAGE_TAG:-stable}
+    container_name: sure_worker
+    command: bundle exec sidekiq
+    volumes:
+      - sure_app_storage:/rails/storage
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *rails_env
+    networks:
+      - sure_net
+
+  db:
+    image: postgres:16
+    container_name: sure_db
+    restart: unless-stopped
+    mem_limit: 256m
+    volumes:
+      - sure_postgres_data:/var/lib/postgresql/data
+    environment:
+      <<: *db_env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sure_net
+
+  redis:
+    image: redis:latest
+    container_name: sure_redis
+    restart: unless-stopped
+    mem_limit: 128m
+    volumes:
+      - sure_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sure_net
+
+volumes:
+  sure_app_storage:
+    name: sure_app_storage
+  sure_postgres_data:
+    name: sure_postgres_data
+  sure_redis_data:
+    name: sure_redis_data
+
+networks:
+  sure_net:
+    driver: bridge
+  proxy_net:
+    external: true
