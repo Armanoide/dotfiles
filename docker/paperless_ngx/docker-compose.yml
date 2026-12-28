@@ -30,7 +30,7 @@ services:
         limits:
           cpus: "1.0"
           memory: 1g
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
     restart: unless-stopped
     depends_on:
       - paperless_ngx_db
