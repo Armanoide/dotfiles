@@ -39,6 +39,12 @@ local settings: OmniWMSettings = {
         { bundleId = "com.apple.finder", assignToWorkspace = "9", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.bitwarden.desktop", assignToWorkspace = "10", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.edovia.screens.5", assignToWorkspace = "8", assignToWorkspaceForAllWindows = true },
+        {
+            assignToWorkspace = "1",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "com.superlogical.rex",
+            id = "4F3D1BF0-167E-45ED-A59E-EDBE1E21C5E5",
+        },
     },
     statusBar = {
         enabled = true,
