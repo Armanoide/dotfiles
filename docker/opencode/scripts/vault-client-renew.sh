@@ -1,17 +1,17 @@
 #!/bin/bash
-# Renew the vault client identity of the opencode container (every 90 days).
+# Renew the OpenBao client identity of the opencode container (every 90 days).
 # CSR generated here; signing happens on the CA host (CA key never leaves).
 # Run: NODE2=user@host OPENBAO_DIR=/path/to/openbao BOUND_CIDRS=192.0.2.0/24 bash scripts/vault-client-renew.sh
 set -euo pipefail
-DIR="$(cd "$(dirname "$0")/.." && pwd)/vault-client"
+DIR="$(cd "$(dirname "$0")/.." && pwd)/openbao"
 NODE2="${NODE2:?set NODE2=user@host}"
 OPENBAO_DIR="${OPENBAO_DIR:?set OPENBAO_DIR=<openbao dir on CA host>}"
 BOUND_CIDRS="${BOUND_CIDRS:?set BOUND_CIDRS=<cidr>}"
 
-openssl req -new -newkey ed25519 -nodes -keyout "$DIR/vault-client.key" \
+openssl req -new -newkey ed25519 -nodes -keyout "$DIR/openbao-client.key" \
   -subj "/CN=opencode-agent" -out /tmp/agent.csr 2>/dev/null
-chmod 600 "$DIR/vault-client.key"
-scp "$NODE2:$OPENBAO_DIR/ca/client-ca.pem" "$DIR/client-ca.pem"
+chmod 600 "$DIR/openbao-client.key"
+scp "$NODE2:$OPENBAO_DIR/ca/client-ca.pem" "$DIR/openbao-ca.pem"
 scp /tmp/agent.csr "$NODE2:/tmp/"
 
 echo "→ signature sur $NODE2 (mot de passe SSH ; token root si demandé)"
@@ -27,9 +27,7 @@ curl -sS -X POST -H "X-Vault-Token: $VT" \
 rm /tmp/agent.csr
 REMOTE
 
-scp "$NODE2:/tmp/agent-client.crt" "$DIR/vault-client.crt"
+scp "$NODE2:/tmp/agent-client.crt" "$DIR/openbao-client.crt"
 ssh "$NODE2" 'rm -f /tmp/agent-client.crt'
 
-cd "$(dirname "$DIR")"
-docker compose up -d --force-recreate opencode
-echo "✅ nouveau cert client en place (90 j) — container recréé"
+echo "✅ nouveau cert client en place (90 j) — image rebuild + recreate opencode requis manuellement"

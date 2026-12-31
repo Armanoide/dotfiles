@@ -31,3 +31,14 @@ backups/
 app/
 vault-read.creds
 vault-client/
+old/
+
+# Canonical vault secrets (README.md stays trackable)
+vault/*.key
+vault/*.crt
+vault/*.pem
+
+# Canonical OpenBao secrets (README.md stays trackable)
+openbao/*.key
+openbao/*.crt
+openbao/*.pem

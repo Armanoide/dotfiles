@@ -1,11 +1,11 @@
 #!/bin/bash
-# SSH module: per-connection mTLS vault login -> ephemeral 10min signed cert -> ssh; nothing persists on disk.
+# SSH module: per-connection mTLS OpenBao login -> ephemeral 10min signed cert -> ssh; nothing persists on disk.
 
-VAULT_URL="${VAULT_URL:?VAULT_URL required}"
-VAULT_RESOLVE="${VAULT_RESOLVE:?VAULT_RESOLVE required}"
-VAULT_CERT="/home/opencode/.vault/vault-client.crt"
-VAULT_KEY="/home/opencode/.vault/vault-client.key"
-VAULT_CA="/home/opencode/.vault/client-ca.pem"
+OPENBAO_URL="${OPENBAO_URL:?OPENBAO_URL required}"
+OPENBAO_RESOLVE="${OPENBAO_RESOLVE:?OPENBAO_RESOLVE required}"
+OPENBAO_CERT="/home/opencode/.openbao/openbao-client.crt"
+OPENBAO_KEY="/home/opencode/.openbao/openbao-client.key"
+OPENBAO_CA="/home/opencode/.openbao/openbao-ca.pem"
 
 create_ssh_wrapper() {
     local name="$1"
@@ -29,15 +29,15 @@ cleanup() { rm -f "\$EPH" "\$EPH.pub" "\$EPH-cert.pub"; }
 trap cleanup EXIT
 
 token=\$(curl -sf --max-time 10 -X POST \\
-    --cert ${VAULT_CERT} --key ${VAULT_KEY} --cacert ${VAULT_CA} --resolve ${VAULT_RESOLVE} \\
-    ${VAULT_URL}/v1/auth/cert/login | python3 -c 'import sys,json;print(json.load(sys.stdin)["auth"]["client_token"])')
+    --cert ${OPENBAO_CERT} --key ${OPENBAO_KEY} --cacert ${OPENBAO_CA} --resolve ${OPENBAO_RESOLVE} \\
+    ${OPENBAO_URL}/v1/auth/cert/login | python3 -c 'import sys,json;print(json.load(sys.stdin)["auth"]["client_token"])')
 
 ssh-keygen -t ed25519 -f "\$EPH" -N "" -q
-curl -sf --max-time 10 -X POST --cert ${VAULT_CERT} --key ${VAULT_KEY} --cacert ${VAULT_CA} \\
+curl -sf --max-time 10 -X POST --cert ${OPENBAO_CERT} --key ${OPENBAO_KEY} --cacert ${OPENBAO_CA} \\
     -H "X-Vault-Token: \$token" \\
-    --resolve ${VAULT_RESOLVE} \\
+    --resolve ${OPENBAO_RESOLVE} \\
     -d "\$(python3 -c 'import json,sys;print(json.dumps({"public_key":open(sys.argv[1]).read().strip(),"ttl":"10m"}))' "\$EPH.pub")" \\
-    ${VAULT_URL}/v1/ssh/sign/ai-agent-role | python3 -c 'import sys,json;print(json.load(sys.stdin)["data"]["signed_key"])' > "\$EPH-cert.pub"
+    ${OPENBAO_URL}/v1/ssh/sign/ai-agent-role | python3 -c 'import sys,json;print(json.load(sys.stdin)["data"]["signed_key"])' > "\$EPH-cert.pub"
 
 if [ \$# -eq 0 ]; then
     exec ssh -i "\$EPH" -i "\$EPH-cert.pub" ${target_host} -t "${shell_type} -l"
@@ -52,21 +52,21 @@ setup_ssh_key() {
     mkdir -p /home/opencode/.ssh && chmod 700 /home/opencode/.ssh
     : > /home/opencode/.ssh/config && chmod 600 /home/opencode/.ssh/config
 
-    if [ -f /home/opencode/.vault/host-access.key ]; then
-        cp /home/opencode/.vault/host-access.key /home/opencode/.ssh/id_host_access
+    if [ -f /home/opencode/.openbao/ssh-host.key ]; then
+        cp /home/opencode/.openbao/ssh-host.key /home/opencode/.ssh/id_host_access
         chmod 600 /home/opencode/.ssh/id_host_access
     fi
 
-    if [ -f /home/opencode/.vault/sandbox-access.key ]; then
-        cp /home/opencode/.vault/sandbox-access.key /home/opencode/.ssh/id_sandbox
+    if [ -f /home/opencode/.openbao/ssh-sandbox.key ]; then
+        cp /home/opencode/.openbao/ssh-sandbox.key /home/opencode/.ssh/id_sandbox
         chmod 600 /home/opencode/.ssh/id_sandbox
     fi
 
     # DinD sandbox: static key, root.
     echo -e "Host dind\n\tHostName dind\n\tPort 22\n\tUser root\n\tIdentityFile /home/opencode/.ssh/id_sandbox\n\tIdentitiesOnly yes\n\tStrictHostKeyChecking no\n" >> /home/opencode/.ssh/config
 
-    if [ ! -f "$VAULT_CERT" ] || [ ! -f "$VAULT_KEY" ]; then
-        echo "ERROR: vault client identity missing — ssh-* wrappers will fail" >&2
+    if [ ! -f "$OPENBAO_CERT" ] || [ ! -f "$OPENBAO_KEY" ]; then
+        echo "ERROR: openbao client identity missing — ssh-* wrappers will fail" >&2
     fi
 
     # host target uses a static key until a macOS agent account exists.

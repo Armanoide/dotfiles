@@ -31,8 +31,8 @@ WORKDIR /home/opencode/app
 
 # opencode pinned (npm tarball): a silent rebuild must not pull a broken release.
 # Bump = OPENCODE_VERSION + OPENCODE_SHA1 (sha1sum of npm .tgz).
-ARG OPENCODE_VERSION=2.6.4
-ARG OPENCODE_SHA1=27fb787fa58bc20163ed8ffb2ddbe1caafd4e8a3
+ARG OPENCODE_VERSION=2.6.7
+ARG OPENCODE_SHA1=57d96c7ee2f87c10f7e2f99bafe9a190aa877913
 USER opencode
 RUN curl -fsSL --retry 3 -o /tmp/oc.tgz \
      "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-${OPENCODE_VERSION}.tgz" \
@@ -52,8 +52,8 @@ RUN npm install -g --fetch-retries=3 uipro-cli@2.2.3 defuddle@0.19.13
 
 # CBM (codebase-memory-mcp) pinned upstream binary (SHA-256 verified).
 # Bump = release URL + SHA-256.
-RUN curl -fsSL --retry 3 -o /tmp/cbm.tgz https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.12.1/codebase-memory-mcp-linux-arm64-portable.tar.gz \
-  && echo "ed0f1f548cd79b121c401c2e9f7841c189a001af26d3768368088c24f6a53533  /tmp/cbm.tgz" | sha256sum -c - \
+RUN curl -fsSL --retry 3 -o /tmp/cbm.tgz https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.13.0/codebase-memory-mcp-linux-arm64-portable.tar.gz \
+  && echo "499af48ba7988bb32c5a416bb7eadf1d199224fa9f0f05133d83bb6da300e558  /tmp/cbm.tgz" | sha256sum -c - \
   && mkdir -p /home/opencode/.local/bin \
   && tar -xzf /tmp/cbm.tgz -C /home/opencode/.local/bin codebase-memory-mcp \
   && mv /home/opencode/.local/bin/codebase-memory-mcp /home/opencode/.local/bin/codebase-memory-mcp.tmp \
@@ -62,8 +62,8 @@ RUN curl -fsSL --retry 3 -o /tmp/cbm.tgz https://github.com/DeusData/codebase-me
 
 # yt-dlp standalone binary (YouTube audio/metadata for video-transcribe).
 # Bump = release URL + SHA-256.
-RUN curl -fsSL --retry 3 -o /tmp/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp \
-  && echo "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256  /tmp/yt-dlp" | sha256sum -c - \
+RUN curl -fsSL --retry 3 -o /tmp/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp \
+  && echo "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf  /tmp/yt-dlp" | sha256sum -c - \
   && sudo install -m 0755 /tmp/yt-dlp /usr/local/bin/yt-dlp \
   && rm -f /tmp/yt-dlp
 
@@ -77,8 +77,8 @@ RUN npm install -g bun@1.5.0
 
 # REA (reverse-engineering MCP) pinned npm tarball (SHA-256).
 # Bump = REA_VERSION + REA_SHA256 (sha256sum of registry .tgz).
-ARG REA_VERSION=6.8.0
-ARG REA_SHA256=8d542ec76a9cb350584b60a6c9c088706ff812d5bb5b094c20c95b6dc25698bb
+ARG REA_VERSION=7.2.0
+ARG REA_SHA256=1c49ea2df2187a1dcb80add4a271cc981293d9cb99184128dce89607957d93f8
 RUN curl -fsSL --retry 3 -o /tmp/rea.tgz \
      "https://registry.npmjs.org/rea-agents/-/rea-agents-${REA_VERSION}.tgz" \
   && echo "${REA_SHA256}  /tmp/rea.tgz" | sha256sum -c - \
