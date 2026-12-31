@@ -6,7 +6,7 @@ local settings: OmniWMSettings = {
     },
     gaps = {
         size = 20,
-        outer = { left = 5, right = 5, top = 20, bottom = 0 },
+        outer = { left = 5, right = 5, top = 80, bottom = 0 },
     },
     borders = {
         enabled = true,
