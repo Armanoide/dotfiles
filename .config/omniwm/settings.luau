@@ -26,10 +26,10 @@ local settings: OmniWMSettings = {
         { id = "65E4F10F-346D-481D-8144-43185C82A13E", name = "10", displayName = "b", layoutType = "default", monitorAssignment = { type = "main" } },
     },
     appRules = {
-        { bundleId = "com.mitchellh.ghostty", layout = "tile", assignToWorkspace = "1", assignToWorkspaceForAllWindows = true },
+        { bundleId = "com.mitchellh.ghostty", minWidth = 90, minHeight = 48, layout = "tile", assignToWorkspace = "1", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.brave.Browser", assignToWorkspace = "2", assignToWorkspaceForAllWindows = true },
-        { bundleId = "com.apple.Safari", assignToWorkspace = "2", assignToWorkspaceForAllWindows = true },
-        { bundleId = "com.google.Chrome", assignToWorkspace = "2", assignToWorkspaceForAllWindows = true },
+        { bundleId = "com.apple.Safari", minWidth = 574, minHeight = 220, assignToWorkspace = "2", assignToWorkspaceForAllWindows = true },
+        { bundleId = "com.google.Chrome", minWidth = 500, minHeight = 375, assignToWorkspace = "2", assignToWorkspaceForAllWindows = true },
         { bundleId = "md.obsidian", assignToWorkspace = "3", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.bambulab.bambu-studio", assignToWorkspace = "4", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.carriez.rustdesk", assignToWorkspace = "8", assignToWorkspaceForAllWindows = true },
