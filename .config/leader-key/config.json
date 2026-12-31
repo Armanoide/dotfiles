@@ -305,7 +305,7 @@
           "key" : "f",
           "label" : "Toggle Fullscreen",
           "type" : "command",
-          "value" : "/opt/homebrew/bin/omniwmctl command toggle-native-fullscreen"
+          "value" : "/opt/homebrew/bin/omniwmctl command toggle-fullscreen"
         },
         {
           "actions" : [
