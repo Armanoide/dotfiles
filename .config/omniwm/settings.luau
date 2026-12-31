@@ -12,6 +12,7 @@ local settings: OmniWMSettings = {
         enabled = true,
         width = 5.0,
     },
+    workspaceBar = { enabled = false },
     workspaces = {
         { id = "A3F5DB39-4A18-4C13-BBA8-AF05EC940B84", name = "1", layoutType = "default", monitorAssignment = { type = "main" } },
         { id = "AC1E1D9A-BB5A-4040-A6A5-18C0AC11C75C", name = "2", layoutType = "default", monitorAssignment = { type = "main" } },
@@ -37,6 +38,13 @@ local settings: OmniWMSettings = {
         { bundleId = "com.apple.finder", assignToWorkspace = "9", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.bitwarden.desktop", assignToWorkspace = "10", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.edovia.screens.5", assignToWorkspace = "8", assignToWorkspaceForAllWindows = true },
+    },
+    statusBar = {
+        enabled = true,
+    },
+    statusMenu = {
+        hiddenControls = {
+        },
     },
 }
 return settings
