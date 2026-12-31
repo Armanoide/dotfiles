@@ -4,6 +4,7 @@ local settings: OmniWMSettings = {
         ipcEnabled = true,
         defaultLayoutType = "dwindle",
     },
+    hotkeys = {},
     gaps = {
         size = 20,
         outer = { left = 5, right = 5, top = 80, bottom = 0 },
