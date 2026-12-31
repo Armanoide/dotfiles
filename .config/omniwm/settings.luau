@@ -7,7 +7,7 @@ local settings: OmniWMSettings = {
     hotkeys = {},
     gaps = {
         size = 20,
-        outer = { left = 5, right = 5, top = 80, bottom = 0 },
+        outer = { left = 5, right = 5, top = 100, bottom = 0 },
     },
     borders = {
         enabled = true,
