@@ -41,3 +41,11 @@ docker/.old/
 .local/share/nvim/
 .local/share/zoxide/
 import-secrets.sh
+
+# OmniWM generated / default files
+.config/omniwm/omniwm-config.d.luau
+.config/omniwm/shell/omniwm.d.luau
+.config/omniwm/shell/.luaurc
+.config/omniwm/shell/default/
+.config/omniwm/.backups/
+.config/omniwm/.install-*
