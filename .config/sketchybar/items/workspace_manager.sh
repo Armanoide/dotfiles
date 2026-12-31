@@ -35,7 +35,7 @@ for sid in "${WORKSPACES[@]}"; do
         background.padding_right=$PADDING_RIGHT \
         icon.font="sketchybar-app-font:Regular:20.0" \
         label="$LABEL" \
-        click_script="/opt/homebrew/bin/aerospace workspace $sid" \
+        click_script="/opt/homebrew/bin/omniwmctl workspace focus-name $sid" \
         script="$CONFIG_DIR/plugins/space.sh $sid" \
         update_freq=1 \
       --subscribe "space.$sid" aerospace_workspace_change workspace_manager
@@ -58,7 +58,7 @@ if ! sketchybar --query "space.b" &>/dev/null; then
       background.padding_right=$PADDING_RIGHT \
       icon.font="sketchybar-app-font:Regular:20.0" \
       label="b" \
-      click_script="/opt/homebrew/bin/aerospace workspace b" \
+      click_script="/opt/homebrew/bin/omniwmctl workspace focus-name b" \
       script="$CONFIG_DIR/plugins/space.sh b" \
       update_freq=1 \
     --subscribe "space.b" aerospace_workspace_change workspace_manager

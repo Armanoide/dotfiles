@@ -13,10 +13,10 @@ else
 fi
 
 # Get focused workspace
-FOCUSED=$(/opt/homebrew/bin/aerospace list-workspaces --focused)
+FOCUSED=$(/opt/homebrew/bin/omniwmctl query workspaces --focused --fields display-name --format tsv 2>/dev/null | tail -n +2 | head -1 | cut -f2)
 
 # Determine which apps are in the workspace
-APPS=$(/opt/homebrew/bin/aerospace list-windows --workspace "$WORKSPACE_ID"  2>/dev/null)
+APPS=$(/opt/homebrew/bin/omniwmctl query windows --workspace "$WORKSPACE_ID" --fields app --format text 2>/dev/null | tail -n +2)
 
 ICON=$(get_icon "$APPS")
 

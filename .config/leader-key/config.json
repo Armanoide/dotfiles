@@ -271,21 +271,21 @@
               "key" : "d",
               "label" : "Default Accordion",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout accordion"
+              "value" : "/opt/homebrew/bin/omniwmctl command set-workspace-layout niri; /opt/homebrew/bin/omniwmctl command toggle-column-tabbed"
             },
             {
               "iconPath" : "rectangle.split.2x1",
               "key" : "h",
               "label" : "Horizontal Accordion",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout h_accordion"
+              "value" : "/opt/homebrew/bin/omniwmctl command set-workspace-layout niri; /opt/homebrew/bin/omniwmctl command toggle-column-tabbed"
             },
             {
               "iconPath" : "rectangle.split.1x2",
               "key" : "v",
               "label" : "Vertical Accordion",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout v_accordion"
+              "value" : "/opt/homebrew/bin/omniwmctl command set-workspace-layout niri; /opt/homebrew/bin/omniwmctl command toggle-column-tabbed"
             }
           ],
           "iconPath" : "rectangle.on.rectangle",
@@ -298,30 +298,30 @@
           "key" : "b",
           "label" : "Balance Window Sizes",
           "type" : "command",
-          "value" : "/opt/homebrew/bin/aerospace balance-sizes"
+          "value" : "/opt/homebrew/bin/omniwmctl command balance-sizes"
         },
         {
           "iconPath" : "arrow.down.left.and.arrow.up.right.rectangle.fill",
           "key" : "f",
           "label" : "Toggle Fullscreen",
           "type" : "command",
-          "value" : "/opt/homebrew/bin/aerospace fullscreen"
+          "value" : "/opt/homebrew/bin/omniwmctl command toggle-native-fullscreen"
         },
         {
           "actions" : [
             {
               "iconPath" : "rectangle.3.group",
               "key" : "f",
-              "label" : "Mode Floating",
+              "label" : "Float/Unfloat Focused Window",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout floating"
+              "value" : "/opt/homebrew/bin/omniwmctl command toggle-focused-window-floating"
             },
             {
               "iconPath" : "rectangle.split.3x1",
               "key" : "t",
-              "label" : "Mode Tilling",
+              "label" : "Float/Unfloat Focused Window",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout tiling"
+              "value" : "/opt/homebrew/bin/omniwmctl command toggle-focused-window-floating"
             }
           ],
           "iconPath" : "questionmark.square.dashed",
@@ -336,21 +336,21 @@
               "key" : "d",
               "label" : "Default Tiles Layout",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout tiles"
+              "value" : "/opt/homebrew/bin/omniwmctl command set-workspace-layout dwindle"
             },
             {
               "iconPath" : "rectangle.split.2x1.fill",
               "key" : "h",
-              "label" : "Horizontal Tiling",
+              "label" : "Toggle Split Orientation",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout h_tiles"
+              "value" : "/opt/homebrew/bin/omniwmctl command toggle-split"
             },
             {
               "iconPath" : "rectangle.split.1x2.fill",
               "key" : "v",
-              "label" : "Vertical Tiling",
+              "label" : "Toggle Split Orientation",
               "type" : "command",
-              "value" : "/opt/homebrew/bin/aerospace layout v_tiles"
+              "value" : "/opt/homebrew/bin/omniwmctl command toggle-split"
             }
           ],
           "iconPath" : "rectangle.grid.2x2.fill",
@@ -361,7 +361,7 @@
       ],
       "iconPath" : "appwindow.swipe.rectangle",
       "key" : "w",
-      "label" : "Window Management (Aerospace)",
+      "label" : "Window Management (OmniWM)",
       "type" : "group"
     }
   ],
